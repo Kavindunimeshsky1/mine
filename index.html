@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💔 මයුරි.. මගේ හිත</title>
+    <style>
+        /* ---------- RESET & BASE ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Poppins', Tahoma, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #1a0b1f 0%, #2d1b33 40%, #1f0e26 100%);
+            overflow: hidden;
+            padding: 16px;
+            position: relative;
+        }
+
+        /* ---------- FLOATING HEARTS BG ---------- */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 100, 150, 0.25);
+            animation: floatHeart 12s infinite alternate ease-in-out;
+            user-select: none;
+            will-change: transform, opacity;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0px) rotate(0deg) scale(0.8);
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.6;
+                transform: translateY(-80px) rotate(15deg) scale(1.2);
+            }
+            100% {
+                transform: translateY(-160px) rotate(-10deg) scale(0.9);
+                opacity: 0.1;
+            }
+        }
+
+        /* ---------- MAIN CARD ---------- */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 245, 250, 0.08);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-radius: 56px;
+            padding: 40px 36px 44px;
+            max-width: 580px;
+            width: 100%;
+            box-shadow:
+                0 30px 70px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 180, 220, 0.15) inset,
+                0 0 60px rgba(255, 80, 150, 0.08);
+            border: 1px solid rgba(255, 200, 230, 0.12);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.005);
+        }
+
+        /* ---------- PROFILE / AVATAR ---------- */
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff7eb3, #ff4d94);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 52px;
+            box-shadow: 0 10px 30px rgba(255, 80, 150, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.25);
+            animation: pulseGlow 2.5s infinite alternate;
+            user-select: none;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 10px 30px rgba(255, 80, 150, 0.3);
+            }
+            100% {
+                box-shadow: 0 10px 50px rgba(255, 80, 200, 0.7);
+            }
+        }
+
+        /* ---------- TITLE ---------- */
+        .title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #ffe2f0;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+            text-shadow: 0 0 30px rgba(255, 120, 180, 0.3);
+        }
+
+        .sub-title {
+            font-size: 17px;
+            color: rgba(255, 200, 220, 0.8);
+            margin-bottom: 24px;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* ---------- TYPING MESSAGE ---------- */
+        .message-box {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin: 12px 0 28px;
+            border-left: 4px solid #ff7eb3;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message-text {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #fce4ec;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+            text-align: center;
+        }
+
+        .message-text .highlight {
+            color: #ff9ecb;
+            font-weight: 600;
+        }
+
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 22px;
+            background: #ff7eb3;
+            margin-left: 4px;
+            vertical-align: text-bottom;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ---------- REASONS LIST ---------- */
+        .reasons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0 28px;
+            text-align: left;
+        }
+
+        .reason-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 200, 220, 0.08);
+            transition: all 0.2s;
+            color: #f0d6e0;
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 0.2px;
+        }
+
+        .reason-item:hover {
+            background: rgba(255, 120, 180, 0.1);
+            border-color: rgba(255, 120, 180, 0.2);
+            transform: translateX(6px);
+        }
+
+        .reason-item .emoji {
+            font-size: 22px;
+            flex-shrink: 0;
+            width: 36px;
+            text-align: center;
+        }
+
+        /* ---------- BUTTONS ---------- */
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            letter-spacing: 0.5px;
+            position: relative;
+            min-width: 130px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6b9d, #ff3d7a);
+            color: #fff;
+            box-shadow: 0 6px 25px rgba(255, 60, 120, 0.45);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.06) translateY(-2px);
+            box-shadow: 0 12px 35px rgba(255, 60, 120, 0.6);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.96);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.06);
+            color: #d4b0c0;
+            border: 1px solid rgba(255, 200, 220, 0.15);
+            backdrop-filter: blur(4px);
+            transition: all 0.1s ease;
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background: rgba(255, 80, 120, 0.12);
+            color: #ffb0c8;
+            border-color: rgba(255, 120, 180, 0.25);
+        }
+
+        /* ---------- CELEBRATION OVERLAY ---------- */
+        .celebration {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .celebration.active {
+            display: block;
+            pointer-events: auto;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            animation: confettiFall 4s linear forwards;
+            opacity: 0.9;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-40px) rotate(0deg) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .celebration-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 44px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 40px rgba(255, 80, 200, 0.8), 0 0 80px rgba(255, 50, 150, 0.5);
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 30px 50px;
+            border-radius: 70px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .celebration-message small {
+            display: block;
+            font-size: 20px;
+            font-weight: 300;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0.2);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 500px) {
+            .card {
+                padding: 28px 20px 32px;
+                border-radius: 40px;
+            }
+            .title {
+                font-size: 26px;
+            }
+            .message-text {
+                font-size: 16px;
+            }
+            .btn {
+                padding: 12px 28px;
+                font-size: 17px;
+                min-width: 100px;
+            }
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 40px;
+            }
+            .reason-item {
+                font-size: 13px;
+                padding: 8px 14px;
+            }
+            .celebration-message {
+                font-size: 28px;
+                padding: 20px 28px;
+                width: 90%;
+            }
+            .celebration-message small {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== FLOATING HEARTS ===== -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- ===== MAIN CARD ===== -->
+    <div class="card" id="mainCard">
+        <!-- Avatar -->
+        <div class="avatar">💔</div>
+
+        <h1 class="title">මයුරි... මගේ හිත</h1>
+        <p class="sub-title">💔 මයුරි, එපා කිව්වට මට ඔයාව අමතක කරන්න බැහැ</p>
+
+        <!-- Typing message -->
+        <div class="message-box">
+            <div class="message-text" id="messageText">
+                මයුරි... මම දන්නවා ඔයා මට එපා කිව්වා කියලා.<br />
+                ඒත් ඇත්තටම මම හිතුවේ නැහැ ඔයාව දාලා යන්න.<br />
+                <span class="highlight">මයුරි, මගේ හිත හැමදාම ඔයා ළඟයි.</span><br />
+                හරිම දුකයි.. ඒත් මම ඔයාට ආදරෙයි, මයුරි.
+                <span class="typing-cursor"></span>
+            </div>
+        </div>
+
+        <!-- Reasons -->
+        <div class="reasons">
+            <div class="reason-item">
+                <span class="emoji">💧</span> මයූ ඔයා නැතුව මට හිතෙන්නේ මම කාටවත් වැඩක් නැති කෙනෙක් වගේ
+            </div>
+            <div class="reason-item">
+                <span class="emoji">🌙</span> ඔයාගෙ හිනාව නැතුව මගේ රෑ අඳුරුයි
+            </div>
+            <div class="reason-item">
+                <span class="emoji">💌</span> මම ජීවත් වෙන්නෙ ඔයා හිටියොත් විතරයි🙏😇
+            </div>
+            <div class="reason-item">
+                <span class="emoji">🌹</span> අනේ මගේ ලගින්ම ඉන්න❤️🌹😇🙏
+            </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="btn-group">
+            <button class="btn btn-yes" id="btnYes">💞 ඔව්</button>
+            <button class="btn btn-no" id="btnNo">😔 නෑ</button>
+        </div>
+
+        <p style="margin-top:18px; font-size:13px; color:rgba(255,200,220,0.3); letter-spacing:0.5px;">
+            💔 මයුරි, හිත රිදුනත්, මම ඔයාට ආදරෙයි
+        </p>
+    </div>
+
+    <!-- ===== CELEBRATION OVERLAY ===== -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-message" id="celebMsg">
+            🥺 මයුරි... මම දන්නවා ඔයා මට ආදරෙයි කියලා..<br />
+            <small>මට දුකයි, ඒත් මයුරිව අතෑරියොත් මම ඉන්නේ නැහැ</small>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        //  1.  FLOATING HEARTS GENERATOR
+        // ============================================================
+        (function createHearts() {
+            const bg = document.getElementById('heartsBg');
+            const heartSymbols = ['❤️', '💕', '💗', '💔', '🌙', '🌹', '🌸', '🥺'];
+            const count = 30;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'heart-float';
+                el.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.top = Math.random() * 100 + '%';
+                el.style.fontSize = (16 + Math.random() * 28) + 'px';
+                el.style.animationDuration = (10 + Math.random() * 18) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                el.style.opacity = 0.15 + Math.random() * 0.3;
+                bg.appendChild(el);
+            }
+        })();
+
+        // ============================================================
+        //  2.  "NO" BUTTON DODGE LOGIC
+        // ============================================================
+        const btnNo = document.getElementById('btnNo');
+        const card = document.getElementById('mainCard');
+
+        function getSafePosition(btn) {
+            const rect = card.getBoundingClientRect();
+            const btnRect = btn.getBoundingClientRect();
+            const w = btnRect.width;
+            const h = btnRect.height;
+
+            const pad = 20;
+            const minX = rect.left + pad;
+            const maxX = rect.right - pad - w;
+            const minY = rect.top + pad;
+            const maxY = rect.bottom - pad - h;
+
+            const curX = btnRect.left;
+            const curY = btnRect.top;
+
+            let newX, newY;
+            let attempts = 0;
+            do {
+                newX = minX + Math.random() * (maxX - minX);
+                newY = minY + Math.random() * (maxY - minY);
+                attempts++;
+            } while (
+                (Math.abs(newX - curX) < 60 && Math.abs(newY - curY) < 40) &&
+                attempts < 30
+            );
+
+            return { x: newX, y: newY };
+        }
+
+        function moveNoButton() {
+            const pos = getSafePosition(btnNo);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = pos.x + 'px';
+            btnNo.style.top = pos.y + 'px';
+            btnNo.style.transform = 'scale(0.95)';
+            setTimeout(() => { btnNo.style.transform = ''; }, 150);
+        }
+
+        btnNo.addEventListener('mouseenter', moveNoButton);
+        btnNo.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        btnNo.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
+            const msgs = ['😢 මයුරි.. එපා කියන්න එපා', '🥺 මට ඔයාව ඕනෙ මයුරි', '💔 මයුරි.. රිදෙනවා', '😭 මයුරි, මම ඔයාට ආදරෙයි 😊🙏'];
+            btnNo.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+            setTimeout(() => { btnNo.textContent = '😔 නෑ'; }, 800);
+        });
+
+        // ============================================================
+        //  3.  "YES" BUTTON — CELEBRATION
+        // ============================================================
+        const btnYes = document.getElementById('btnYes');
+        const celebration = document.getElementById('celebration');
+        const celebMsg = document.getElementById('celebMsg');
+
+        const confettiColors = ['#ff6b9d', '#ff3d7a', '#ff9ecb', '#ffb3d1', '#ff4d94', '#ff80b3', '#ffc1d6', '#ffd9e8'];
+
+        function fireConfetti(count = 120) {
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti';
+                piece.style.left = Math.random() * 100 + '%';
+                piece.style.top = '-10px';
+                piece.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                piece.style.width = (6 + Math.random() * 10) + 'px';
+                piece.style.height = (6 + Math.random() * 10) + 'px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+                piece.style.animationDelay = (Math.random() * 1.2) + 's';
+                piece.style.transform = `rotate(${Math.random() * 360}deg)`;
+                celebration.appendChild(piece);
+            }
+
+            setTimeout(() => {
+                const all = celebration.querySelectorAll('.confetti');
+                all.forEach(el => el.remove());
+            }, 6000);
+        }
+
+        btnYes.addEventListener('click', function() {
+            celebration.classList.add('active');
+
+            const loveMessages = [
+                '🥺 මයුරි... මම දන්නවා ඔයා මට ආදරෙයි කියලා..',
+                '💔 මයුරි, හිත රිදුනත්, මම ඔයාව අමතක කරන්නේ නැහැ',
+                '💞 මයුරි, ඔයා මගේ ජීවිතේ ලස්සනම කොටස',
+                '🌙 මයුරි, සදහටම මගේ හිත ඔයා ලඟයි'
+            ];
+            const msg = loveMessages[Math.floor(Math.random() * loveMessages.length)];
+            celebMsg.innerHTML = `${msg} <small>මට ඉන්න බෑ 😊🙏, මාව අතෑරියොත් මම ඉන්නේ නැහැ</small>`;
+
+            fireConfetti(150);
+
+            btnYes.textContent = '💔 මයුරි මගේ පන.. ආදරෙයි';
+            btnYes.style.transform = 'scale(1.1)';
+            setTimeout(() => {
+                btnYes.style.transform = '';
+            }, 300);
+
+            btnNo.style.opacity = '0.2';
+            btnNo.style.pointerEvents = 'none';
+            btnNo.textContent = '😢 මයුරි.. සමාවෙන්න';
+
+            setTimeout(() => {
+                celebration.style.pointerEvents = 'auto';
+                celebration.addEventListener('click', function closeCeleb(e) {
+                    if (e.target === celebration || e.target.classList.contains('celebration')) {
+                        celebration.classList.remove('active');
+                        celebration.style.pointerEvents = 'none';
+                        document.querySelectorAll('.confetti').forEach(el => el.remove());
+                    }
+                });
+            }, 800);
+        });
+
+        // ============================================================
+        //  4.  INITIAL SETUP
+        // ============================================================
+        requestAnimationFrame(() => {
+            setTimeout(() => {
+                if (!btnNo.style.position || btnNo.style.position === '') {
+                    btnNo.style.position = 'fixed';
+                    const rect = card.getBoundingClientRect();
+                    const bw = btnNo.offsetWidth || 130;
+                    const bh = btnNo.offsetHeight || 54;
+                    const pad = 20;
+                    const left = rect.left + rect.width / 2 - bw / 2 + (Math.random() * 80 - 40);
+                    const top = rect.bottom - pad - bh - 10 - Math.random() * 30;
+                    btnNo.style.left = Math.max(rect.left + pad, Math.min(rect.right - pad - bw, left)) + 'px';
+                    btnNo.style.top = Math.max(rect.top + pad, Math.min(rect.bottom - pad - bh, top)) + 'px';
+                }
+            }, 100);
+        });
+
+        console.log('💔 මයුරි.. හිත රිදුනත්, මම ඔයාට ආදරෙයි..');
+    </script>
+</body>
+  </html>
